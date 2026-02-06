@@ -1,0 +1,50 @@
+{
+  "workflow_name": "DesignSpark",
+  "workflow_type": "single_agent",
+  "created_at": "2026-02-06T00:00:00Z",
+  "agents": [
+    {
+      "agent_id": "698581612237a2c55706afa5",
+      "agent_name": "Design Concept Agent",
+      "agent_type": "single",
+      "node_id": "design_concept_agent",
+      "description": "Analyzes design briefs to generate creative concepts including color palettes (hex codes), theme directions, visual style recommendations, sketch descriptions, typography suggestions, and actionable next steps for implementation",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/design_concept_agent_response.json"
+    }
+  ],
+  "workflow_nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Design Brief",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "design_concept_agent",
+      "type": "Agent",
+      "label": "Design Concept Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698581612237a2c55706afa5"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Creative Concepts Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "workflow_edges": [
+    {
+      "source": "input_node",
+      "target": "design_concept_agent"
+    },
+    {
+      "source": "design_concept_agent",
+      "target": "output_node"
+    }
+  ]
+}
